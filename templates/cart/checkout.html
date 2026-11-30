@@ -1,0 +1,83 @@
+{% extends "base/base.html" %}
+{% block title %}Checkout | Market Lane{% endblock %}
+
+{% block start %}
+    <section class="page-section site-container checkout-section">
+        {% include "base/alert.html" %}
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="{% url 'cart_detail' %}">Your bag</a><span aria-hidden="true">/</span><span>Checkout</span>
+        </nav>
+        <div class="checkout-heading">
+            <p class="eyebrow">Almost there</p>
+            <h1>Checkout</h1>
+            <p>Enter your delivery details and choose how to complete this demo order.</p>
+        </div>
+
+        <div class="checkout-layout">
+            <section class="checkout-panel">
+                <div class="demo-payment-notice">
+                    <span aria-hidden="true">✳</span>
+                    <p><strong>Demo payment only.</strong> No card details are requested and no real money will be charged.</p>
+                </div>
+
+                <form method="post" action="{% url 'place_order' %}" class="checkout-form">
+                    {% csrf_token %}
+                    {% if form.non_field_errors %}
+                        <div class="field-errors">{{ form.non_field_errors }}</div>
+                    {% endif %}
+                    <div class="checkout-fields">
+                        <div class="checkout-field">
+                            {{ form.customer_name.label_tag }}
+                            {{ form.customer_name }}
+                            {% for error in form.customer_name.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <div class="checkout-field">
+                            {{ form.email.label_tag }}
+                            {{ form.email }}
+                            {% for error in form.email.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                        <div class="checkout-field checkout-field-wide">
+                            {{ form.shipping_address.label_tag }}
+                            {{ form.shipping_address }}
+                            {% for error in form.shipping_address.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                        </div>
+                    </div>
+
+                    <fieldset class="payment-methods">
+                        <legend>{{ form.payment_method.label }}</legend>
+                        {% for choice in form.payment_method %}
+                            <label class="payment-choice">
+                                {{ choice.tag }}
+                                <span>{{ choice.choice_label }}</span>
+                            </label>
+                        {% endfor %}
+                        {% for error in form.payment_method.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                    </fieldset>
+
+                    <button class="button button-dark checkout-submit" type="submit">Place demo order <span aria-hidden="true">→</span></button>
+                    <a class="checkout-back-link" href="{% url 'cart_detail' %}">← Return to your bag</a>
+                </form>
+            </section>
+
+            <aside class="checkout-summary">
+                <p class="eyebrow">Your selection</p>
+                <h2>Order summary</h2>
+                <div class="checkout-items">
+                    {% for line in lines %}
+                        <div class="checkout-item">
+                            <span class="checkout-item-quantity">{{ line.quantity }}</span>
+                            <div class="checkout-item-copy">
+                                <strong>{{ line.product.product_name }}</strong>
+                                {% if line.size %}<small>Size: {{ line.size.size_name }}</small>{% endif %}
+                                {% if line.color %}<small>Colour: {{ line.color.color_name }}</small>{% endif %}
+                            </div>
+                            <span class="checkout-item-price">${{ line.subtotal }}.00</span>
+                        </div>
+                    {% endfor %}
+                </div>
+                <div class="summary-total"><span>Total</span><strong>${{ total }}.00</strong></div>
+                <p class="checkout-demo-caption">This portfolio checkout simulates order placement only.</p>
+            </aside>
+        </div>
+    </section>
+{% endblock %}

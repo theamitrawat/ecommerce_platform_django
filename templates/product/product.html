@@ -1,0 +1,86 @@
+{% extends "base/base.html" %}
+{% block title %}{{ product.product_name }} | Market Lane{% endblock %}
+
+{% block start %}
+    <section class="page-section site-container">
+        {% include "base/alert.html" %}
+        <nav class="breadcrumbs" aria-label="Breadcrumb">
+            <a href="{% url 'index' %}">Shop</a><span aria-hidden="true">/</span>
+            <span>{{ product.category.category_name }}</span><span aria-hidden="true">/</span>
+            <span>{{ product.product_name }}</span>
+        </nav>
+
+        <div class="detail-layout">
+            <div class="detail-gallery">
+                {% with image=product.product_images.first %}
+                    {% if image %}
+                        <div class="detail-main-image"><img src="{{ image.image.url }}" alt="{{ product.product_name }}"></div>
+                    {% else %}
+                        <div class="detail-main-image detail-image-empty"><span>Image<br>coming soon</span></div>
+                    {% endif %}
+                {% endwith %}
+                {% if product.product_images.count > 1 %}
+                    <div class="detail-thumbnails">
+                        {% for image in product.product_images.all %}
+                            <img src="{{ image.image.url }}" alt="{{ product.product_name }} photo {{ forloop.counter }}">
+                        {% endfor %}
+                    </div>
+                {% endif %}
+                <p class="gallery-note"><span aria-hidden="true">✳</span> A good choice for your everyday.</p>
+            </div>
+
+            <div class="detail-content">
+                <p class="eyebrow">{{ product.category.category_name }}</p>
+                <h1>{{ product.product_name }}</h1>
+                <p class="detail-price">${{ product.price }}<span>.00</span></p>
+                <div class="detail-description">{{ product.product_desription|linebreaksbr }}</div>
+                <div class="detail-divider"></div>
+
+                <form method="post" action="{% url 'add_to_cart' product.slug %}" id="add-to-cart-form" class="purchase-form">
+                    {% csrf_token %}
+                    <div class="purchase-options">
+                        <div class="option-field quantity-field">
+                            <label for="quantity">Quantity</label>
+                            <div class="quantity-control">
+                                <button class="quantity-step" type="button" data-quantity-step="-1" aria-label="Decrease quantity">−</button>
+                                <input id="quantity" name="quantity" type="number" value="1" min="1" max="99" required>
+                                <button class="quantity-step" type="button" data-quantity-step="1" aria-label="Increase quantity">+</button>
+                            </div>
+                        </div>
+                        {% if product.size_variant.exists %}
+                            <div class="option-field">
+                                <label for="select-size">Size</label>
+                                <select id="select-size" name="select_size">
+                                    <option value="">Choose size</option>
+                                    {% for size in product.size_variant.all %}
+                                        <option value="{{ size.uid }}">{{ size.size_name }}{% if size.price %} (+${{ size.price }}.00){% endif %}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        {% endif %}
+                        {% if product.color_variant.exists %}
+                            <div class="option-field">
+                                <label for="select-color">Colour</label>
+                                <select id="select-color" name="select_color">
+                                    <option value="">Choose colour</option>
+                                    {% for color in product.color_variant.all %}
+                                        <option value="{{ color.uid }}">{{ color.color_name }}{% if color.price %} (+${{ color.price }}.00){% endif %}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+                        {% endif %}
+                    </div>
+                    <div class="purchase-buttons">
+                        <button type="submit" class="button button-dark">Add to bag <span aria-hidden="true">↗</span></button>
+                        <button type="submit" name="next" value="checkout" class="button button-outline">Buy now</button>
+                    </div>
+                </form>
+
+                <div class="detail-perks">
+                    <span><b>01</b> Carefully selected</span>
+                    <span><b>02</b> Easy, secure checkout soon</span>
+                </div>
+            </div>
+        </div>
+    </section>
+{% endblock %}

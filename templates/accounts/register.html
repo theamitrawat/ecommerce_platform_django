@@ -1,0 +1,37 @@
+{% extends "base/base.html" %}
+{% block title %}Create account | Market Lane{% endblock %}
+
+{% block start %}
+    <section class="auth-section site-container">
+        <div class="auth-art auth-art-register">
+            <span class="auth-art-stamp">YOUR NEXT<br>FAVOURITE<br>IS OUT THERE</span>
+            <span class="auth-art-sun" aria-hidden="true">✳</span>
+            <p>Make room<br>for good things.</p>
+        </div>
+        <div class="auth-panel">
+            <p class="eyebrow">Join the neighbourhood</p>
+            <h1>Create an account</h1>
+            <p class="auth-intro">A few details and you’re ready to fill your bag with good finds.</p>
+            {% include "base/alert.html" %}
+            <form method="post" class="auth-form">
+                {% csrf_token %}
+                <div class="auth-name-fields">
+                    <div>
+                        <label for="first-name">First name</label>
+                        <input id="first-name" name="first_name" type="text" autocomplete="given-name" placeholder="First name" required>
+                    </div>
+                    <div>
+                        <label for="last-name">Last name</label>
+                        <input id="last-name" name="last_name" type="text" autocomplete="family-name" placeholder="Last name" required>
+                    </div>
+                </div>
+                <label for="email">Email address</label>
+                <input id="email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required>
+                <label for="password">Password</label>
+                <input id="password" name="password" type="password" autocomplete="new-password" placeholder="Create a password" required>
+                <button type="submit" class="button button-dark auth-submit">Create account <span aria-hidden="true">→</span></button>
+            </form>
+            <p class="auth-switch">Already a member? <a href="{% url 'login' %}">Sign in</a></p>
+        </div>
+    </section>
+{% endblock %}

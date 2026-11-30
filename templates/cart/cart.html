@@ -1,0 +1,72 @@
+{% extends "base/base.html" %}
+{% block title %}Your bag | Market Lane{% endblock %}
+
+{% block start %}
+    <section class="page-section site-container">
+        {% include "base/alert.html" %}
+        <div class="cart-heading">
+            <div>
+                <p class="eyebrow">Your picks, all together</p>
+                <h1>Your bag <span>({{ cart_count }})</span></h1>
+            </div>
+            <a class="text-link" href="{% url 'index' %}">Keep browsing <span aria-hidden="true">→</span></a>
+        </div>
+
+        {% if lines %}
+            <div class="cart-layout">
+                <div class="cart-lines">
+                    {% for line in lines %}
+                        <article class="cart-line">
+                            <a class="cart-line-image" href="{% url 'get_product' line.product.slug %}">
+                                {% with image=line.product.product_images.first %}
+                                    {% if image %}
+                                        <img src="{{ image.image.url }}" alt="{{ line.product.product_name }}">
+                                    {% else %}
+                                        <span>Image<br>coming soon</span>
+                                    {% endif %}
+                                {% endwith %}
+                            </a>
+                            <div class="cart-line-details">
+                                <p class="product-category">{{ line.product.category.category_name }}</p>
+                                <a class="cart-product-name" href="{% url 'get_product' line.product.slug %}">{{ line.product.product_name }}</a>
+                                {% if line.size %}<span class="cart-option">Size: {{ line.size.size_name }}</span>{% endif %}
+                                {% if line.color %}<span class="cart-option">Colour: {{ line.color.color_name }}</span>{% endif %}
+                                <span class="cart-unit-price">${{ line.unit_price }}.00 each</span>
+                            </div>
+                            <form method="post" action="{% url 'update_cart' line.item_key %}" class="cart-quantity-form">
+                                {% csrf_token %}
+                                <label class="visually-hidden" for="quantity-{{ forloop.counter }}">Quantity</label>
+                                <button type="button" data-quantity-step="-1" aria-label="Decrease quantity">−</button>
+                                <input id="quantity-{{ forloop.counter }}" type="number" name="quantity" value="{{ line.quantity }}" min="1" max="99">
+                                <button type="button" data-quantity-step="1" aria-label="Increase quantity">+</button>
+                                <button class="update-link" type="submit">Update</button>
+                            </form>
+                            <div class="cart-line-total">${{ line.subtotal }}.00</div>
+                            <form method="post" action="{% url 'remove_from_cart' line.item_key %}" class="remove-form">
+                                {% csrf_token %}
+                                <button type="submit" aria-label="Remove {{ line.product.product_name }} from bag">Remove</button>
+                            </form>
+                        </article>
+                    {% endfor %}
+                </div>
+
+                <aside class="order-summary">
+                    <p class="eyebrow">The total</p>
+                    <h2>Order summary</h2>
+                    <div class="summary-row"><span>Subtotal</span><strong>${{ total }}.00</strong></div>
+                    <div class="summary-row"><span>Delivery</span><span>Calculated at checkout</span></div>
+                    <div class="summary-total"><span>Total</span><strong>${{ total }}.00</strong></div>
+                    <p class="summary-note">Demo checkout only. No real payment will be taken.</p>
+                    <a class="button button-dark summary-button" href="{% url 'checkout' %}">Continue to payment <span aria-hidden="true">→</span></a>
+                </aside>
+            </div>
+        {% else %}
+            <div class="empty-state empty-cart">
+                <span class="empty-state-icon" aria-hidden="true">◯</span>
+                <h2>Your bag is taking a little break.</h2>
+                <p>When you find something you love, it’ll be waiting here.</p>
+                <a class="button button-dark" href="{% url 'index' %}">Discover the collection</a>
+            </div>
+        {% endif %}
+    </section>
+{% endblock %}

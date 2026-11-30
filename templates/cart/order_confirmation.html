@@ -1,0 +1,43 @@
+{% extends "base/base.html" %}
+{% block title %}Order confirmed | Market Lane{% endblock %}
+
+{% block start %}
+    <section class="page-section site-container confirmation-section">
+        {% include "base/alert.html" %}
+        <div class="confirmation-card">
+            <span class="confirmation-icon" aria-hidden="true">✓</span>
+            {% if order.payment_status == 'demo_paid' %}
+                <p class="eyebrow">Demo payment complete</p>
+                <h1>Your order is confirmed.</h1>
+                <p class="confirmation-lead">This was a simulated payment. No real payment was taken.</p>
+            {% else %}
+                <p class="eyebrow">Order placed</p>
+                <h1>Thanks, {{ order.customer_name }}.</h1>
+                <p class="confirmation-lead">Your demo order is placed. Payment is due on delivery.</p>
+            {% endif %}
+
+            <div class="confirmation-reference">
+                <span>Order reference</span>
+                <strong>{{ order.uid|slice:":8"|upper }}</strong>
+            </div>
+
+            <div class="confirmation-details">
+                <div><span>Confirmation sent to</span><strong>{{ order.email }}</strong></div>
+                <div><span>Delivery address</span><strong>{{ order.shipping_address|linebreaksbr }}</strong></div>
+                <div><span>Payment method</span><strong>{{ order.get_payment_method_display }}</strong></div>
+                <div><span>Order total</span><strong>${{ order.total }}.00</strong></div>
+            </div>
+
+            <h2 class="confirmation-items-title">In your order</h2>
+            <ul class="confirmation-items">
+                {% for item in order.items.all %}
+                    <li>
+                        <span>{{ item.quantity }} × {{ item.product_name }}{% if item.size_name %} · {{ item.size_name }}{% endif %}{% if item.color_name %} · {{ item.color_name }}{% endif %}</span>
+                        <strong>${% widthratio item.unit_price 1 item.quantity %}.00</strong>
+                    </li>
+                {% endfor %}
+            </ul>
+            <a class="button button-dark" href="{% url 'index' %}">Back to the shop <span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+{% endblock %}

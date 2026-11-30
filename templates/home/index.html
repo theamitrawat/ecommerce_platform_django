@@ -1,0 +1,116 @@
+{% extends "base/base.html" %}
+{% block title %}Market Lane | ecommerce_platform_django{% endblock %}
+
+{% block start %}
+    <section class="hero">
+        <div class="site-container hero-inner">
+            <div class="hero-copy">
+                <p class="eyebrow"><span class="eyebrow-dot"></span> A brighter kind of browse</p>
+                <h1>Good finds.<br><em>Good everyday.</em></h1>
+                <p class="hero-description">A thoughtful little collection of things worth bringing home. Take a look around and find your next favourite.</p>
+                <a class="button button-light" href="#catalog">Explore the collection <span aria-hidden="true">↘</span></a>
+                <p class="hero-footnote">Curated for the everyday, picked for you.</p>
+            </div>
+            <div class="hero-art" aria-hidden="true">
+                <div class="hero-orbit hero-orbit-one"></div>
+                <div class="hero-orbit hero-orbit-two"></div>
+                <div class="hero-sticker"><span>GOOD<br>THINGS</span><b>✳</b></div>
+                <div class="hero-product hero-product-main"><span class="hero-product-shape"></span><span class="hero-product-caption">little joys<br>live here</span></div>
+                <div class="hero-product hero-product-small"><span class="hero-sun"></span></div>
+                <span class="hero-spark hero-spark-one">✦</span>
+                <span class="hero-spark hero-spark-two">✳</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="catalog-section site-container" id="catalog">
+        <div class="section-heading">
+            <div>
+                {% if search_query %}
+                    <p class="eyebrow">Search results</p>
+                    <h2>For “{{ search_query }}”</h2>
+                {% else %}
+                    <p class="eyebrow">A few things we like</p>
+                    <h2>Shop the collection</h2>
+                {% endif %}
+            </div>
+            <div class="catalog-meta">
+                <span class="catalog-count"><strong>{{ products|length }}</strong> {% if products|length == 1 %}item{% else %}items{% endif %}</span>
+                {% if search_query %}
+                    <a class="text-link" href="{% url 'index' %}">Clear search <span aria-hidden="true">×</span></a>
+                {% else %}
+                    <span class="section-aside">Picked with care, ready for you.</span>
+                {% endif %}
+            </div>
+        </div>
+
+        <div class="product-grid">
+            {% for product in products %}
+                <article class="product-card">
+                    <a class="product-image-link" href="{% url 'get_product' product.slug %}" aria-label="View {{ product.product_name }}">
+                        {% with image=product.product_images.first %}
+                            {% if image %}
+                                <img class="product-image" src="{{ image.image.url }}" alt="{{ product.product_name }}">
+                            {% else %}
+                                <span class="product-image-placeholder" aria-hidden="true"><span>Image<br>coming soon</span></span>
+                            {% endif %}
+                        {% endwith %}
+                        <span class="product-view">View item <span aria-hidden="true">↗</span></span>
+                    </a>
+                    <div class="product-card-info">
+                        <div>
+                            <p class="product-category">{{ product.category.category_name }}</p>
+                            <a class="product-name" href="{% url 'get_product' product.slug %}">{{ product.product_name }}</a>
+                        </div>
+                        <span class="product-price">${{ product.price }}<small>.00</small></span>
+                    </div>
+                    <form class="quick-add-form" method="post" action="{% url 'add_to_cart' product.slug %}">
+                        {% csrf_token %}
+                        <div class="quick-add-controls">
+                            <label class="visually-hidden" for="quick-quantity-{{ forloop.counter }}">Quantity for {{ product.product_name }}</label>
+                            <div class="quick-quantity">
+                                <button type="button" data-quantity-step="-1" aria-label="Decrease quantity">−</button>
+                                <input id="quick-quantity-{{ forloop.counter }}" type="number" name="quantity" value="1" min="1" max="99">
+                                <button type="button" data-quantity-step="1" aria-label="Increase quantity">+</button>
+                            </div>
+                            {% if product.size_variant.exists %}
+                                <label class="visually-hidden" for="quick-size-{{ forloop.counter }}">Choose a size for {{ product.product_name }}</label>
+                                <select class="quick-option" id="quick-size-{{ forloop.counter }}" name="select_size">
+                                    <option value="">Size</option>
+                                    {% for size in product.size_variant.all %}
+                                        <option value="{{ size.uid }}">{{ size.size_name }}{% if size.price %} (+${{ size.price }}){% endif %}</option>
+                                    {% endfor %}
+                                </select>
+                            {% endif %}
+                            {% if product.color_variant.exists %}
+                                <label class="visually-hidden" for="quick-color-{{ forloop.counter }}">Choose a colour for {{ product.product_name }}</label>
+                                <select class="quick-option" id="quick-color-{{ forloop.counter }}" name="select_color">
+                                    <option value="">Colour</option>
+                                    {% for color in product.color_variant.all %}
+                                        <option value="{{ color.uid }}">{{ color.color_name }}{% if color.price %} (+${{ color.price }}){% endif %}</option>
+                                    {% endfor %}
+                                </select>
+                            {% endif %}
+                        </div>
+                        <button class="product-add-button" type="submit">Add to bag <span aria-hidden="true">↗</span></button>
+                    </form>
+                </article>
+            {% empty %}
+                <div class="empty-state catalog-empty">
+                    <span class="empty-state-icon" aria-hidden="true">⌕</span>
+                    <h3>{% if search_query %}No matches just yet{% else %}The shelves are waiting{% endif %}</h3>
+                    <p>{% if search_query %}Try a different search or browse the full collection.{% else %}Add products through the admin panel and they’ll show up here.{% endif %}</p>
+                    {% if search_query %}<a class="button button-dark" href="{% url 'index' %}">Browse everything</a>{% endif %}
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <section class="closing-banner">
+        <div class="site-container closing-banner-inner">
+            <span class="closing-spark" aria-hidden="true">✳</span>
+            <p>Find something that feels like you.</p>
+            <a href="#catalog">Keep browsing <span aria-hidden="true">→</span></a>
+        </div>
+    </section>
+{% endblock %}
