@@ -15,6 +15,9 @@ The starting point for this project was the [Django Complete Ecommerce tutorial]
 - Manage products, categories, images, sizes, and colours in Django admin
 - SQLite database and console email backend for local development
 
+<img width="1911" height="874" alt="image" src="https://github.com/user-attachments/assets/b105badd-01d8-420a-98fe-b1d97e3b5d8c" />
+<img width="1882" height="973" alt="image" src="https://github.com/user-attachments/assets/6a5c9e50-559c-4810-82ab-81c20aa3361a" />
+
 The checkout records demo orders but does not process real payments or collect card details.
 
 ## Run locally
