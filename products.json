@@ -1,0 +1,138 @@
+[
+{
+  "model": "products.category",
+  "pk": "6795b4bf-08f7-4e6f-969b-fd4ed1e67da4",
+  "fields": {
+    "created_at": "2022-03-09T07:46:33.119Z",
+    "updated_at": "2022-03-09T07:46:33.120Z",
+    "category_name": "Mens Damage Jeans",
+    "slug": "mens-damage-jeans",
+    "category_image": "catgories/images_aQdeqpm.jfif"
+  }
+},
+{
+  "model": "products.category",
+  "pk": "865e9353-157f-45ae-b842-358b4c8ee6c9",
+  "fields": {
+    "created_at": "2022-03-09T07:58:37.811Z",
+    "updated_at": "2022-03-09T07:58:37.811Z",
+    "category_name": "T shirt",
+    "slug": "t-shirt",
+    "category_image": "catgories/1.jpg"
+  }
+},
+{
+  "model": "products.category",
+  "pk": "cc803ed7-b3c9-4240-b85a-cc768325bf20",
+  "fields": {
+    "created_at": "2022-03-09T07:46:08.699Z",
+    "updated_at": "2022-03-09T07:46:08.699Z",
+    "category_name": "Mens Jeans",
+    "slug": "mens-jeans",
+    "category_image": "catgories/images.jfif"
+  }
+},
+{
+  "model": "products.colorvariant",
+  "pk": "a223255f-d9a5-4b0e-bb15-4e55ec4220e1",
+  "fields": {
+    "created_at": "2022-03-09T08:17:33.670Z",
+    "updated_at": "2022-03-09T08:17:33.670Z",
+    "color_name": "Black",
+    "price": 100
+  }
+},
+{
+  "model": "products.sizevariant",
+  "pk": "5b236b57-22d1-4298-adb9-e22409a39df9",
+  "fields": {
+    "created_at": "2022-03-09T08:17:50.059Z",
+    "updated_at": "2022-03-09T08:17:50.059Z",
+    "size_name": "XL",
+    "price": 100
+  }
+},
+{
+  "model": "products.sizevariant",
+  "pk": "6a539cd0-a3cf-435c-ae57-00997b653945",
+  "fields": {
+    "created_at": "2022-03-09T08:17:43.928Z",
+    "updated_at": "2022-03-09T08:17:43.928Z",
+    "size_name": "L",
+    "price": 0
+  }
+},
+{
+  "model": "products.product",
+  "pk": "1e34662f-3cfd-45db-a5a2-341748a5aff3",
+  "fields": {
+    "created_at": "2022-03-09T08:19:45.601Z",
+    "updated_at": "2022-03-09T07:59:11.428Z",
+    "product_name": "T-shirt Black",
+    "slug": "t-shirt-black",
+    "category": "865e9353-157f-45ae-b842-358b4c8ee6c9",
+    "price": 699,
+    "product_desription": "Black T-shirt",
+    "color_variant": [],
+    "size_variant": [
+      "5b236b57-22d1-4298-adb9-e22409a39df9",
+      "6a539cd0-a3cf-435c-ae57-00997b653945"
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": "70965b91-1f1a-4c11-bd47-dd638a039878",
+  "fields": {
+    "created_at": "2022-03-09T07:58:01.788Z",
+    "updated_at": "2022-03-09T07:47:50.502Z",
+    "product_name": "Jeans",
+    "slug": "jeans",
+    "category": "cc803ed7-b3c9-4240-b85a-cc768325bf20",
+    "price": 599,
+    "product_desription": "Means Jeans with great fabric",
+    "color_variant": [],
+    "size_variant": []
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": "163cd483-1540-4fef-aa2f-0f2e27aabd49",
+  "fields": {
+    "created_at": "2022-03-09T07:58:01.918Z",
+    "updated_at": "2022-03-09T07:58:01.918Z",
+    "product": "70965b91-1f1a-4c11-bd47-dd638a039878",
+    "image": "product/images.jfif"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": "2873e8ba-4570-4f26-8f7e-1c6fa3e74932",
+  "fields": {
+    "created_at": "2022-03-09T07:58:01.896Z",
+    "updated_at": "2022-03-09T07:58:01.896Z",
+    "product": "70965b91-1f1a-4c11-bd47-dd638a039878",
+    "image": "product/1.png"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": "58433138-5446-491d-8186-e2d0796ebe4d",
+  "fields": {
+    "created_at": "2022-03-09T07:59:11.730Z",
+    "updated_at": "2022-03-09T07:59:11.730Z",
+    "product": "1e34662f-3cfd-45db-a5a2-341748a5aff3",
+    "image": "product/1.jpg"
+  }
+},
+{
+  "model": "products.productimage",
+  "pk": "927a5ca9-ad43-4620-b174-80925a588dd0",
+  "fields": {
+    "created_at": "2022-03-09T07:58:01.923Z",
+    "updated_at": "2022-03-09T07:58:01.923Z",
+    "product": "70965b91-1f1a-4c11-bd47-dd638a039878",
+    "image": "product/party-wear-jeans-500x500.png"
+  }
+}
+]
