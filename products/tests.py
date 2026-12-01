@@ -6,6 +6,7 @@ from .models import Category, Order, OrderItem, Product, SizeVariant
 
 class StorefrontTests(TestCase):
     def setUp(self):
+        Product.objects.all().delete()
         self.category = Category.objects.create(category_name='Phones')
         self.product = Product.objects.create(
             product_name='Test Phone',

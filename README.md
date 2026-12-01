@@ -38,6 +38,12 @@ Admin: run `python manage.py createsuperuser`, then visit <http://127.0.0.1:8000
 
 By default, activation links are printed in the server terminal. Register, open the link from the terminal in your browser, then log in. No external email service is needed for local development.
 
+## Deploying to Render
+
+The homepage lists products stored in the database; it does not read `products.json` directly. Migration `0006_seed_catalog` loads the bundled sample catalog when the database has no categories or products. Make sure your Render service runs `python manage.py migrate` as part of deployment. The products, prices, and add-to-bag buttons will then appear on the home page.
+
+The seed runs only for an empty catalog, so it will not replace products you already manage in the admin panel. Keep the database persistent in production; Render's local filesystem can be temporary, so use a persistent database for catalog and order data.
+
 ## Project structure
 
 ```
